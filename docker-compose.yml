@@ -1,0 +1,23 @@
+services:
+  minecraft:
+    build: .
+    container_name: tribu-ki-local
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+      # Descomente abaixo (e JVM_OPTS) para debug remoto na IDE:
+      # - "5005:5005"
+    environment:
+      # Mude para "FALSE" se quiser testar localmente sem autenticacao Mojang
+      ONLINE_MODE: "TRUE"
+      # Coloque seu nick do Minecraft separado por virgula para ganhar OP automaticamente
+      OPS: ""
+      # Descomente para habilitar debug remoto JDWP na porta 5005:
+      # JVM_OPTS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+    volumes:
+      # Dados persistentes do servidor local (mundo, logs, configs — ignorado no Git)
+      - ./server-local:/data
+      # Sincroniza automaticamente os .jar compilados pelo Gradle para /data/plugins
+      - ./build/libs:/plugins:ro
+    restart: "no"

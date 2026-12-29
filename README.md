@@ -7,6 +7,7 @@ Plugin customizado em **Java** para o servidor de Minecraft **Tribu Ki** (PaperM
 Toda a documentação de apoio ao projeto fica centralizada na pasta [`docs/`](docs/):
 
 - [Ambientação do Servidor (Tribu Ki + BotKi)](docs/ambientacao-servidor.md) — detalhes do hardware, serviços, limitações e peculiaridades do ambiente de produção.
+- [Ideias de QoL de Survival (Vanilla+)](docs/ideias-qol.md) — backlog de funcionalidades planejadas e em avaliação para o plugin.
 
 ---
 
@@ -23,6 +24,26 @@ Toda a documentação de apoio ao projeto fica centralizada na pasta [`docs/`](d
 | **Deploy em produção** | Copiar o `.jar` compilado (`build/libs/`) para `~/servidor/plugins/` no Xiaomi 13 (Termux/ARM64) e reiniciar o servidor |
 
 > Como Java compila para bytecode da JVM, o `.jar` gerado no Windows (x64) executa diretamente no Termux/Android (ARM64) sem necessidade de recompilação.
+
+### Subir o servidor local de testes (Docker)
+
+O repositório já conta com [`Dockerfile`](Dockerfile) e [`docker-compose.yml`](docker-compose.yml) configurados com **PaperMC 26.4.1**, **Java 25** e limite de **`1536M` de RAM** (espelhando a produção):
+
+```powershell
+# Subir o servidor local (porta localhost:25565)
+docker compose up -d --build
+
+# Acompanhar logs do console do Paper
+docker compose logs -f
+
+# Reiniciar apos gerar um novo .jar em build/libs/
+docker compose restart
+
+# Desligar o servidor com seguranca
+docker compose down
+```
+
+Os arquivos gerados pelo servidor ficam em `server-local/` (ignorado pelo `.gitignore`), e qualquer `.jar` compilado em `build/libs/` é sincronizado automaticamente para a pasta `plugins/` do container ao iniciar.
 
 ---
 
