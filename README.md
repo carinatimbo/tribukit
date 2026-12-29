@@ -1,4 +1,4 @@
-# TribuKit (`mine-plugin`)
+# TribuKit
 
 Plugin modular de **QoL de Survival (Vanilla+)** em **Java** para o servidor de Minecraft **Tribu Ki** (PaperMC, crossplay Java/Bedrock).
 
