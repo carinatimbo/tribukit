@@ -1,0 +1,7 @@
+name: TribuKit
+version: '${version}'
+main: com.tribuki.tribukit.TribuKitPlugin
+api-version: '26.4'
+description: Modular Vanilla+ Survival QoL plugin for Tribu Ki server
+authors:
+  - Tribu Ki

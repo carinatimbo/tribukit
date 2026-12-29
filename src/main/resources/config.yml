@@ -1,0 +1,9 @@
+# ==========================================================
+# TribuKit - Configuracao principal
+# ==========================================================
+# Cada funcionalidade de QoL vive em seu proprio modulo aqui
+# embaixo e pode ser ligada (true) ou desligada (false) sem
+# afetar o restante do plugin.
+# ==========================================================
+
+modules: {}

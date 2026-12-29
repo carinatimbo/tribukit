@@ -1,0 +1,40 @@
+package com.tribuki.tribukit;
+
+import com.tribuki.tribukit.module.ModuleManager;
+import org.bukkit.plugin.java.JavaPlugin;
+
+/**
+ * Classe principal (entrypoint) do plugin TribuKit.
+ */
+public final class TribuKitPlugin extends JavaPlugin {
+
+    private ModuleManager moduleManager;
+
+    @Override
+    public void onEnable() {
+        // Cria plugins/TribuKit/config.yml a partir do recurso padrao, se ainda nao existir.
+        saveDefaultConfig();
+
+        this.moduleManager = new ModuleManager(this);
+
+        // Os modulos de QoL serao registrados aqui conforme forem implementados.
+        this.moduleManager.enableAll();
+
+        getLogger().info(
+            "TribuKit v" + getPluginMeta().getVersion() + " enabled ("
+                + this.moduleManager.activeModules().size() + " modules active)"
+        );
+    }
+
+    @Override
+    public void onDisable() {
+        if (this.moduleManager != null) {
+            this.moduleManager.disableAll();
+        }
+
+        // Garante que nenhuma task agendada por este plugin fique pendente no shutdown.
+        getServer().getScheduler().cancelTasks(this);
+
+        getLogger().info("TribuKit disabled");
+    }
+}
