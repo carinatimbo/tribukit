@@ -42,8 +42,9 @@ hs_err_pid*
 replay_pid*
 
 # ==========================================
-# IDEs, ambiente local e SO
+# IDEs, ambiente local, agentes e SO
 # ==========================================
+AGENTS.md
 .idea/
 *.iml
 *.ipr

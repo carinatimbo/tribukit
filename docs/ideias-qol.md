@@ -1,6 +1,6 @@
-# Ideias de QoL de Survival (Vanilla+)
+# Ideias de QoL de Survival (Vanilla+) — TribuKit
 
-Backlog de ideias de **Quality of Life (QoL)** para o plugin do servidor **Tribu Ki**.
+Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do servidor **Tribu Ki**.
 
 > **Princípio do projeto:** melhorar a experiência do Survival em grupo **sem quebrar o equilíbrio vanilla** do Minecraft, mantendo o plugin leve para o Xiaomi 13 (`-Xmx1536M`), compatível com crossplay (Java + Bedrock) e **modular** (cada recurso poderá ser ativado ou desativado no `config.yml`).
 
@@ -30,7 +30,7 @@ Backlog de ideias de **Quality of Life (QoL)** para o plugin do servidor **Tribu
 - **Configuração sugerida:** habilitar/desabilitar, opção de incluir alçapões ou cercas (opcional).
 
 ## 4. Compartilhar Coordenadas (`/coords`)
-- **Status:** `Ideia`
+- **Status:** `Aprovada` *(primeira funcionalidade escolhida para a `v0.1`)*
 - **O que faz:** Comando `/coords` (para o chat global) ou `/coords <jogador>` (mensagem privada) que envia automaticamente sua posição `X, Y, Z` e dimensão (Overworld, Nether, The End) formatadas no chat.
 - **Impacto no Vanilla:** Nenhum — apenas evita digitar coordenadas na mão (especialmente útil para quem joga no celular/console via Bedrock).
 - **Crossplay:** 100% compatível e muito útil para jogadores Bedrock.

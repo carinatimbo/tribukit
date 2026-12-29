@@ -1,6 +1,6 @@
-# mine-plugin
+# TribuKit (`mine-plugin`)
 
-Plugin customizado em **Java** para o servidor de Minecraft **Tribu Ki** (PaperMC, crossplay Java/Bedrock).
+Plugin modular de **QoL de Survival (Vanilla+)** em **Java** para o servidor de Minecraft **Tribu Ki** (PaperMC, crossplay Java/Bedrock).
 
 ## Documentação
 
@@ -15,6 +15,7 @@ Toda a documentação de apoio ao projeto fica centralizada na pasta [`docs/`](d
 
 | Item | Configuração |
 | :--- | :--- |
+| **Plugin** | `TribuKit` (QoL de Survival — Vanilla+, modular via `config.yml`) |
 | **Linguagem** | Java 25 (JDK 25 — ex.: Eclipse Temurin) |
 | **Servidor alvo** | PaperMC `26.4.1` |
 | **API** | `io.papermc.paper:paper-api:26.4.1.build.+` |
@@ -74,4 +75,4 @@ O servidor **Tribu Ki** roda em um smartphone (Xiaomi 13 + Termux) com recursos 
    - Qualquer script `.sh` auxiliar deve usar quebras de linha **LF** e shebang `#!/usr/bin/env bash`.
 
 6. **Persistência enxuta (Impacto no Backup Diário)**
-   - Salvar configurações e dados do plugin de forma compacta (YAML simples ou SQLite enxuto dentro de `plugins/<NomeDoPlugin>/`) para não inflar o backup `.tar.gz` enviado ao Google Drive.
+   - Salvar configurações e dados do plugin de forma compacta (YAML simples ou SQLite enxuto dentro de `plugins/TribuKit/`) para não inflar o backup `.tar.gz` enviado ao Google Drive.

@@ -1,6 +1,6 @@
 # Ambiente de Produção — Servidor Minecraft (Tribu Ki) + BotKi
 
-Este documento descreve o ambiente de produção onde o servidor **Tribu Ki** é executado, servindo como referência técnica para todas as decisões de arquitetura, performance e compatibilidade do plugin.
+Este documento descreve o ambiente de produção onde o servidor **Tribu Ki** é executado, servindo como referência técnica para todas as decisões de arquitetura, performance e compatibilidade do plugin **TribuKit**.
 
 ## Infraestrutura e Serviços
 
