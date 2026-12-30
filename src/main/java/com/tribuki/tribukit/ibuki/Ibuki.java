@@ -28,7 +28,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class Ibuki {
 
     private static final String FILE_NAME = "ibuki.yml";
-    private static final String DEFAULT_PREFIX = "<b><gold>iBuki</gold></b> <dark_gray>»</dark_gray> ";
+    private static final String DEFAULT_PREFIX = "<b><gold>iBuKi</gold></b> <dark_gray>»</dark_gray> ";
 
     private final JavaPlugin plugin;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();

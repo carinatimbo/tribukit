@@ -15,7 +15,7 @@ Sempre que o plugin **TribuKit** precisa mandar um aviso, compartilhar algo entr
 ## Identidade Visual (Crossplay Java + Bedrock)
 
 - **Cor oficial:** laranja (`<gold>` no MiniMessage — cor clássica garantida de forma fiel tanto no Java quanto no Bedrock).
-- **Prefixo padrão:** `iBuki »` em negrito laranja (`<b><gold>iBuki</gold></b> <dark_gray>»</dark_gray> `).
+- **Prefixo padrão:** `iBuKi »` em negrito laranja (`<b><gold>iBuKi</gold></b> <dark_gray>»</dark_gray> `).
 
 ---
 

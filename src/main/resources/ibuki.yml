@@ -1,12 +1,12 @@
 # ==========================================================
-# iBuki - Personalidade e falas do servidor Tribu Ki
+# iBuKi - Personalidade e falas do servidor Tribu Ki
 # ==========================================================
 # Usa sintaxe MiniMessage (ex.: <gold>, <white>, <gray>, <red>, <b>).
 # Voce pode adicionar ou editar frases aqui sem recompilar o plugin!
-# Placeholders disponiveis variam por evento (ex.: <player>, <coords>, <seconds>).
+# Placeholders disponiveis variam por evento (ex.: <player>, <target>, <coords>, <seconds>).
 # ==========================================================
 
-prefix: "<b><gold>iBuki</gold></b> <dark_gray>»</dark_gray> "
+prefix: "<b><gold>iBuKi</gold></b> <dark_gray>»</dark_gray> "
 
 coords:
   global:
@@ -15,6 +15,22 @@ coords:
     - "<white><player></white> <gray>tá chamando vocês em</gray> <coords><gray>. Vão lá, eu não vou não.</gray>"
     - "<gray>Se alguém estiver procurando</gray> <white><player></white><gray>, chama o uber pra</gray> <coords>"
     - "<gray>Mais um perdido no mapa:</gray> <white><player></white> <gray>parou em</gray> <coords>"
+  private-received:
+    - "<gray>Pssiu! segredinho:</gray> <white><player></white> <gray>mandou avisar que tá em</gray> <coords>"
+    - "<gray>Chega mais,</gray> <white><player></white> <gray>te chamou no sigilo lá em</gray> <coords>"
+    - "<gray>Recado secreto de</gray> <white><player></white><gray>: tá te esperando em</gray> <coords>"
+  private-sent:
+    - "<gray>Pronto, já soprei no ouvido de</gray> <white><target></white> <gray>que tu tá em</gray> <coords>"
+    - "<gray>Recado entregue no sigilo pra</gray> <white><target></white><gray>:</gray> <coords>"
+    - "<gray>Mandei tuas coords só pra</gray> <white><target></white><gray>:</gray> <coords><gray>. Agora se virem!</gray>"
+  self:
+    - "<yellow>Mancho tu ta é doido mandando coordenada pra tu mermo?! Olha aí onde tu tá, man.</yellow>"
+    - "<yellow>Ei man, tu tá querendo que eu te avise onde tu mesmo(a) tá? Aí é lasca.</yellow>"
+    - "<yellow>Agora foi que deu mermo. Mandar coords pra si mesmo(a) é o auge. Pensa um pouquim e escolhe OUTRA pessoa!</yellow>"
+  not-found:
+    - "<red>Achei ninguém com o nome <white><target></white> não, man. Tá é vendo miragem?</red>"
+    - "<red>Cadê <white><target></white>? Tá nem online no servidor, doido(a)!</red>"
+    - "<red>Procurei <white><target></white> por todo canto e nada. Confere esse nick aí!</red>"
   cooldown:
     - "<red>Calma emocionado(a), espera <seconds>s aí!</red>"
     - "<red>Ta é frescando é?! Espera <seconds>s que eu não sou pombo-correio não.</red>"
