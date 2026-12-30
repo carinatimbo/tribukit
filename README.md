@@ -1,11 +1,12 @@
 # TribuKit
 
-Plugin modular de **QoL de Survival (Vanilla+)** em **Java** para o servidor de Minecraft **Tribu Ki** (PaperMC, crossplay Java/Bedrock).
+Plugin modular de **QoL de Survival (Vanilla+)** em **Java** para o servidor de Minecraft **Tribu Ki** (PaperMC, crossplay Java/Bedrock), tendo o **iBuKi** como voz oficial dos avisos e interações no chat.
 
 ## Documentação
 
 Toda a documentação de apoio ao projeto fica centralizada na pasta [`docs/`](docs/):
 
+- [iBuKi — A Voz Oficial do TribuKit](docs/ibuki.md) — lore, personalidade cearense, identidade visual e arquitetura de mensagens do iBuKi (`ibuki.yml`).
 - [Ambientação do Servidor (Tribu Ki + BotKi)](docs/ambientacao-servidor.md) — detalhes do hardware, serviços, limitações e peculiaridades do ambiente de produção.
 - [Ideias de QoL de Survival (Vanilla+)](docs/ideias-qol.md) — backlog de funcionalidades planejadas e em avaliação para o plugin.
 

@@ -3,6 +3,8 @@
 Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do servidor **Tribu Ki**.
 
 > **Princípio do projeto:** melhorar a experiência do Survival em grupo **sem quebrar o equilíbrio vanilla** do Minecraft, mantendo o plugin leve para o Xiaomi 13 (`-Xmx1536M`), compatível com crossplay (Java + Bedrock) e **modular** (cada recurso poderá ser ativado ou desativado no `config.yml`).
+>
+> **Voz no chat:** todas as mensagens, avisos e interações no chat dos módulos são entregues pelo **[iBuKi](ibuki.md)** (personalidade cearense, brincalhona/irônica e configurável em `ibuki.yml`).
 
 *Status possíveis:* `Ideia` · `Aprovada` · `Em desenvolvimento` · `Implementada` · `Descartada`
 
