@@ -6,4 +6,10 @@
 # afetar o restante do plugin.
 # ==========================================================
 
-modules: {}
+modules:
+  coords:
+    enabled: true
+    # Tempo minimo (em segundos) entre usos do /coords por jogador (0 desativa)
+    cooldown-seconds: 5
+    # Exibe a dimensao (Overworld, Nether, The End) junto com as coordenadas
+    show-dimension: true

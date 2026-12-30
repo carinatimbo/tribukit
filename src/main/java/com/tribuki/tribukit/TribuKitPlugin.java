@@ -1,6 +1,7 @@
 package com.tribuki.tribukit;
 
 import com.tribuki.tribukit.module.ModuleManager;
+import com.tribuki.tribukit.module.coords.CoordsModule;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -17,7 +18,9 @@ public final class TribuKitPlugin extends JavaPlugin {
 
         this.moduleManager = new ModuleManager(this);
 
-        // Os modulos de QoL serao registrados aqui conforme forem implementados.
+        // Registra os modulos de QoL disponiveis.
+        this.moduleManager.register(new CoordsModule(this));
+
         this.moduleManager.enableAll();
 
         getLogger().info(

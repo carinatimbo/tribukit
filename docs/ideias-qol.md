@@ -30,7 +30,7 @@ Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do ser
 - **Configuração sugerida:** habilitar/desabilitar, opção de incluir alçapões ou cercas (opcional).
 
 ## 4. Compartilhar Coordenadas (`/coords`)
-- **Status:** `Aprovada` *(primeira funcionalidade escolhida para a `v0.1`)*
+- **Status:** `Em desenvolvimento` *(primeira funcionalidade escolhida para a `v0.1`)*
 - **O que faz:** Comando `/coords` (para o chat global) ou `/coords <jogador>` (mensagem privada) que envia automaticamente sua posição `X, Y, Z` e dimensão (Overworld, Nether, The End) formatadas no chat.
 - **Impacto no Vanilla:** Nenhum — apenas evita digitar coordenadas na mão (especialmente útil para quem joga no celular/console via Bedrock).
 - **Crossplay:** 100% compatível e muito útil para jogadores Bedrock.
