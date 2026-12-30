@@ -3,6 +3,7 @@ package com.tribuki.tribukit;
 import com.tribuki.tribukit.ibuki.Ibuki;
 import com.tribuki.tribukit.module.ModuleManager;
 import com.tribuki.tribukit.module.coords.CoordsModule;
+import com.tribuki.tribukit.module.doors.DoubleDoorsModule;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -23,6 +24,7 @@ public final class TribuKitPlugin extends JavaPlugin {
 
         // Registra os modulos de QoL disponiveis.
         this.moduleManager.register(new CoordsModule(this, this.ibuki));
+        this.moduleManager.register(new DoubleDoorsModule(this));
 
         this.moduleManager.enableAll();
 

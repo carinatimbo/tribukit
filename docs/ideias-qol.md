@@ -25,14 +25,14 @@ Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do ser
 - **Configuração sugerida:** lista de plantações permitidas, exigir ou não segurar enxada.
 
 ## 3. Portas Duplas Sincronizadas
-- **Status:** `Ideia`
+- **Status:** `Implementada` *(portas duplas sincronizadas com suporte a Shift e filtro de material no `config.yml`)*
 - **O que faz:** Ao abrir ou fechar uma porta que forma par com outra adjacente, ambas abrem/fecham juntas. Segurar *Shift* (agachar) permite interagir com apenas uma porta.
 - **Impacto no Vanilla:** Puramente conveniência visual/mecânica; não afeta portas de ferro controladas por redstone.
 - **Crossplay:** 100% compatível.
 - **Configuração sugerida:** habilitar/desabilitar, opção de incluir alçapões ou cercas (opcional).
 
 ## 4. Compartilhar Coordenadas (`/coords`)
-- **Status:** `Em desenvolvimento` *(primeira funcionalidade escolhida para a `v0.1`)*
+- **Status:** `Implementada` *(entregue na `v0.1` com envio global, privado e falas do iBuKi)*
 - **O que faz:** Comando `/coords` (para o chat global) ou `/coords <jogador>` (mensagem privada) que envia automaticamente sua posição `X, Y, Z` e dimensão (Overworld, Nether, The End) formatadas no chat.
 - **Impacto no Vanilla:** Nenhum — apenas evita digitar coordenadas na mão (especialmente útil para quem joga no celular/console via Bedrock).
 - **Crossplay:** 100% compatível e muito útil para jogadores Bedrock.

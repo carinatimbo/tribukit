@@ -13,3 +13,8 @@ modules:
     cooldown-seconds: 5
     # Exibe a dimensao (Overworld, Nether, The End) junto com as coordenadas
     show-dimension: true
+
+  double-doors:
+    enabled: true
+    # Se true, sincroniza apenas portas do mesmo material (ex.: duas portas de carvalho)
+    require-same-material: true
