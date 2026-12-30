@@ -1,5 +1,6 @@
 package com.tribuki.tribukit;
 
+import com.tribuki.tribukit.ibuki.Ibuki;
 import com.tribuki.tribukit.module.ModuleManager;
 import com.tribuki.tribukit.module.coords.CoordsModule;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -9,6 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  */
 public final class TribuKitPlugin extends JavaPlugin {
 
+    private Ibuki ibuki;
     private ModuleManager moduleManager;
 
     @Override
@@ -16,10 +18,11 @@ public final class TribuKitPlugin extends JavaPlugin {
         // Cria plugins/TribuKit/config.yml a partir do recurso padrao, se ainda nao existir.
         saveDefaultConfig();
 
+        this.ibuki = new Ibuki(this);
         this.moduleManager = new ModuleManager(this);
 
         // Registra os modulos de QoL disponiveis.
-        this.moduleManager.register(new CoordsModule(this));
+        this.moduleManager.register(new CoordsModule(this, this.ibuki));
 
         this.moduleManager.enableAll();
 

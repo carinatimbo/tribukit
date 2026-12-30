@@ -1,0 +1,22 @@
+# ==========================================================
+# iBuki - Personalidade e falas do servidor Tribu Ki
+# ==========================================================
+# Usa sintaxe MiniMessage (ex.: <gold>, <white>, <gray>, <red>, <b>).
+# Voce pode adicionar ou editar frases aqui sem recompilar o plugin!
+# Placeholders disponiveis variam por evento (ex.: <player>, <coords>, <seconds>).
+# ==========================================================
+
+prefix: "<b><gold>iBuki</gold></b> <dark_gray>»</dark_gray> "
+
+coords:
+  global:
+    - "<white><player></white> <gray>pediu pra avisar que tá aqui:</gray> <coords>"
+    - "<gray>Atenção cambada,</gray> <white><player></white> <gray>tá lá em</gray> <coords>"
+    - "<white><player></white> <gray>tá chamando vocês em</gray> <coords><gray>. Vão lá, eu não vou não.</gray>"
+    - "<gray>Se alguém estiver procurando</gray> <white><player></white><gray>, chama o uber pra</gray> <coords>"
+    - "<gray>Mais um perdido no mapa:</gray> <white><player></white> <gray>parou em</gray> <coords>"
+  cooldown:
+    - "<red>Calma emocionado(a), espera <seconds>s aí!</red>"
+    - "<red>Ta é frescando é?! Espera <seconds>s que eu não sou pombo-correio não.</red>"
+    - "<red>Segura a ansiedade, falta <seconds>s pra eu gritar tu de novo.</red>"
+    - "<red>Ei man te acalma! Espera <seconds>s que vai da certo.</red>"
