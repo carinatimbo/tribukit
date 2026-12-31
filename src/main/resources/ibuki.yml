@@ -38,7 +38,18 @@ coords:
     - "<red>Ei man te acalma! Espera <seconds>s que vai da certo.</red>"
 
 durability:
+  notice:
+    - "<gray>Só dando um toque: <white><item></white> já tá em <yellow><remaining>/<max></yellow> de durabilidade</gray>"
+    - "<gray>Ei man, já vai pensando em consertar <white><item></white>, só resta <yellow><remaining></yellow> de vida (<remaining>/<max>)</gray>"
   low:
     - "<yellow>Ei man, teu(a) <white><item></white> tá só o pó! (<red><remaining>/<max></red>)</yellow>"
     - "<yellow>Cuidado! <white><item></white> tá pedindo arrego (<red><remaining>/<max></red>)</yellow>"
     - "<yellow>Olha o prejuízo, mancho! <white><item></white> quase indo de base (<red><remaining>/<max></red>)</yellow>"
+  critical:
+    - "<red><b>SOCORRO MAN!!</b></red> <white><item></white> <red>VAI QUEBRAR AGORA!! (<remaining>/<max>)</red>"
+    - "<red><b>PARA TUDO!!</b></red> <white><item></white> <red>TÁ POR UM FIO, DOIDO(A)!! (<remaining>/<max>)</red>"
+    - "<red><b>EI MAN LARGA ISSO!!</b></red> <white><item></white> <red>SÓ FALTA <remaining> DE VIDA!!</red>"
+  broken:
+    - "<gray>ToT poxa, tu deixou quebrar <white><item></white>... eu ainda te avisei, man!</gray>"
+    - "<gray>ToT lá se foi <white><item></white> dessa pra melhor... falei tanto e tu nem ligou.</gray>"
+    - "<gray>ToT quebrou mermo <white><item></white>... depois não diga que eu não avisei!</gray>"

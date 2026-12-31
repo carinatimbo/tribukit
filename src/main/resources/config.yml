@@ -21,11 +21,17 @@ modules:
 
   durability-warning:
     enabled: true
-    # Percentual de durabilidade restante a partir do qual o iBuKi avisa (1 a 99)
-    threshold-percent: 10
+    # Aviso unico quando o item cruzar esta durabilidade restante (0 desativa)
+    notice-remaining: 50
+    # Aviso constante de preocupacao a partir desta durabilidade restante (0 desativa)
+    low-remaining: 25
+    # Aviso constante de DESESPERO a partir desta durabilidade restante (0 desativa)
+    critical-remaining: 10
+    # Se true, o iBuKi chora no chat quando o item quebrar
+    notify-on-break: true
     # Se true, avisa apenas itens encantados (evita alertas em ferramentas descartaveis)
     only-enchanted: true
-    # Reproduz um som suave junto com o alerta na action bar
+    # Reproduz um som suave junto com os alertas na action bar
     play-sound: true
-    # Intervalo minimo (em segundos) entre alertas por jogador (0 desativa)
+    # Intervalo minimo (em segundos) entre alertas constantes por jogador (0 desativa)
     cooldown-seconds: 2

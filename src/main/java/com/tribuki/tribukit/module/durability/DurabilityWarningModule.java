@@ -22,8 +22,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Modulo QoL de Aviso de Durabilidade Baixa: o iBuKi exibe um alerta discreto
- * na Action Bar (com som suave opcional) quando um item estiver quase quebrando.
+ * Modulo QoL de Aviso de Durabilidade Baixa com niveis de preocupacao do iBuKi
+ * baseados na durabilidade restante (pontos de vida do item):
+ * - notice (ex.: 50): aviso unico ao cruzar o limite
+ * - low (ex.: 25): alerta constante na Action Bar
+ * - critical (ex.: 10): alerta constante em modo desesperado
+ * - broken (0): iBuKi lamenta no chat quando o item quebra
  */
 public final class DurabilityWarningModule implements TribuModule, Listener {
 
@@ -32,7 +36,10 @@ public final class DurabilityWarningModule implements TribuModule, Listener {
     // Guarda apenas UUID (nunca referencia direta a Player) para evitar memory leaks.
     private final Map<UUID, Long> lastAlertMillis = new HashMap<>();
 
-    private double thresholdPercent;
+    private int noticeRemaining;
+    private int lowRemaining;
+    private int criticalRemaining;
+    private boolean notifyOnBreak;
     private boolean onlyEnchanted;
     private boolean playSound;
     private long cooldownMillis;
@@ -49,8 +56,10 @@ public final class DurabilityWarningModule implements TribuModule, Listener {
 
     @Override
     public void onEnable() {
-        int threshold = plugin.getConfig().getInt("modules.durability-warning.threshold-percent", 10);
-        this.thresholdPercent = Math.clamp(threshold, 1, 99);
+        this.noticeRemaining = Math.max(0, plugin.getConfig().getInt("modules.durability-warning.notice-remaining", 50));
+        this.lowRemaining = Math.max(0, plugin.getConfig().getInt("modules.durability-warning.low-remaining", 25));
+        this.criticalRemaining = Math.max(0, plugin.getConfig().getInt("modules.durability-warning.critical-remaining", 10));
+        this.notifyOnBreak = plugin.getConfig().getBoolean("modules.durability-warning.notify-on-break", true);
         this.onlyEnchanted = plugin.getConfig().getBoolean("modules.durability-warning.only-enchanted", true);
         this.playSound = plugin.getConfig().getBoolean("modules.durability-warning.play-sound", true);
 
@@ -95,41 +104,75 @@ public final class DurabilityWarningModule implements TribuModule, Listener {
             return;
         }
 
-        // O dano deste evento ainda nao foi aplicado ao item; calculamos o restante apos o golpe.
-        int remaining = maxDurability - (damageable.getDamage() + event.getDamage());
-        if (remaining <= 0) {
-            return;
-        }
-
-        double remainingPercent = (remaining * 100.0) / maxDurability;
-        if (remainingPercent > thresholdPercent) {
-            return;
-        }
+        // Calcula durabilidade antes e depois deste golpe para detectar cruzamento de limites sem cache extra.
+        int previousRemaining = maxDurability - damageable.getDamage();
+        int remaining = previousRemaining - event.getDamage();
 
         Player player = event.getPlayer();
-        if (!checkAndUpdateCooldown(player)) {
+        Component itemName = resolveItemName(item, meta);
+
+        // 1) Item acabou de quebrar (0): iBuKi lamenta no chat (sem cooldown).
+        if (remaining <= 0) {
+            if (notifyOnBreak) {
+                ibuki.sayTo(player, "durability.broken", Placeholder.component("item", itemName));
+            }
             return;
         }
 
-        int displayPercent = Math.max(1, (int) Math.ceil(remainingPercent));
+        // 2) Nivel DESESPERADO (ex.: <= 10 restantes): constante com som mais urgente.
+        if (criticalRemaining > 0 && remaining <= criticalRemaining) {
+            if (checkAndUpdateCooldown(player)) {
+                sendActionBarAlert(player, "durability.critical", itemName, remaining, maxDurability);
+                playAlertSound(player, 0.8f, 1.5f);
+            }
+            return;
+        }
+
+        // 3) Nivel preocupado (ex.: <= 25 restantes): constante com som suave.
+        if (lowRemaining > 0 && remaining <= lowRemaining) {
+            if (checkAndUpdateCooldown(player)) {
+                sendActionBarAlert(player, "durability.low", itemName, remaining, maxDurability);
+                playAlertSound(player, 0.6f, 0.8f);
+            }
+            return;
+        }
+
+        // 4) Aviso unico (ex.: cruzou 50 restantes): dispara uma unica vez na transicao.
+        if (noticeRemaining > 0 && previousRemaining > noticeRemaining && remaining <= noticeRemaining) {
+            sendActionBarAlert(player, "durability.notice", itemName, remaining, maxDurability);
+            playAlertSound(player, 0.4f, 0.6f);
+        }
+    }
+
+    private void sendActionBarAlert(
+        Player player,
+        String messageKey,
+        Component itemName,
+        int remaining,
+        int maxDurability
+    ) {
+        int displayPercent = Math.max(1, (int) Math.ceil((remaining * 100.0) / maxDurability));
         ibuki.actionBar(
             player,
-            "durability.low",
-            Placeholder.component("item", resolveItemName(item, meta)),
+            messageKey,
+            Placeholder.component("item", itemName),
             Placeholder.unparsed("remaining", String.valueOf(remaining)),
             Placeholder.unparsed("max", String.valueOf(maxDurability)),
             Placeholder.unparsed("percent", String.valueOf(displayPercent))
         );
+    }
 
-        if (playSound) {
-            player.playSound(
-                player.getLocation(),
-                Sound.BLOCK_NOTE_BLOCK_PLING,
-                SoundCategory.PLAYERS,
-                0.6f,
-                0.7f
-            );
+    private void playAlertSound(Player player, float volume, float pitch) {
+        if (!playSound) {
+            return;
         }
+        player.playSound(
+            player.getLocation(),
+            Sound.BLOCK_NOTE_BLOCK_PLING,
+            SoundCategory.PLAYERS,
+            volume,
+            pitch
+        );
     }
 
     private boolean checkAndUpdateCooldown(Player player) {
