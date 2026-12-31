@@ -78,6 +78,13 @@ public final class Ibuki {
         target.sendMessage(render(key, placeholders));
     }
 
+    /**
+     * O iBuKi envia um aviso discreto na Action Bar (acima da hotbar) de um jogador.
+     */
+    public void actionBar(Player target, String key, TagResolver... placeholders) {
+        target.sendActionBar(render(key, placeholders));
+    }
+
     private Component render(String key, TagResolver... placeholders) {
         String template = pickTemplate(key);
         Component body = miniMessage.deserialize(template, TagResolver.resolver(placeholders));

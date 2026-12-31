@@ -11,7 +11,7 @@ Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do ser
 ---
 
 ## 1. Aviso de Durabilidade Baixa
-- **Status:** `Ideia`
+- **Status:** `Em desenvolvimento`
 - **O que faz:** Quando uma ferramenta, arma ou peça de armadura estiver quase quebrando (ex.: abaixo de 10% de durabilidade), exibe um alerta discreto na *action bar* acompanhado de um som suave para evitar quebrar um item encantado por distração.
 - **Impacto no Vanilla:** Nenhum — não altera durabilidade nem impede a quebra; é apenas informativo.
 - **Crossplay:** 100% compatível (Action Bar e som funcionam bem em Java e Bedrock).
@@ -44,6 +44,14 @@ Backlog de ideias de **Quality of Life (QoL)** para o plugin **TribuKit** do ser
 - **Impacto no Vanilla:** Nenhum — não força o pulo da noite se não atingir a regra configurada no mundo; apenas melhora a comunicação do grupo.
 - **Crossplay:** 100% compatível.
 - **Configuração sugerida:** formato da mensagem, cooldown para evitar spam se alguém entrar e sair da cama repetidamente.
+
+## 6. Armadura Invisível (Estético)
+- **Status:** `Ideia`
+- **O que faz:** Comando opcional por jogador (ex.: `/armadura`) que oculta visualmente a armadura equipada para que a skin fique à mostra, mantendo 100% da proteção, encantamentos e visualização normal nos slots do inventário.
+- **Impacto no Vanilla:** Puramente estético — não altera atributos de defesa nem os itens equipados.
+- **Crossplay:** Compatível com Java e Bedrock (via interceptação do pacote `EntityEquipment`, traduzido normalmente pelo Geyser).
+- **Nota técnica:** Requer manipulação de pacotes (ex.: integração opcional com `PacketEvents`, já presente no servidor de produção) para evitar que a armadura "pisque" ao trocar de item, tomar dano ou entrar no campo de visão de outros jogadores.
+- **Configuração sugerida:** habilitar/desabilitar módulo, esconder conjunto completo ou por peça, persistir preferência por `UUID`.
 
 ---
 

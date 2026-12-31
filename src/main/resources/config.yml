@@ -18,3 +18,14 @@ modules:
     enabled: true
     # Se true, sincroniza apenas portas do mesmo material (ex.: duas portas de carvalho)
     require-same-material: true
+
+  durability-warning:
+    enabled: true
+    # Percentual de durabilidade restante a partir do qual o iBuKi avisa (1 a 99)
+    threshold-percent: 10
+    # Se true, avisa apenas itens encantados (evita alertas em ferramentas descartaveis)
+    only-enchanted: true
+    # Reproduz um som suave junto com o alerta na action bar
+    play-sound: true
+    # Intervalo minimo (em segundos) entre alertas por jogador (0 desativa)
+    cooldown-seconds: 2
